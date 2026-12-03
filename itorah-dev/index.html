@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="iTorah developer documentation: shared networking, service discovery, and integration conventions.">
+<title>iTorah Developer Hub</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,-apple-system,sans-serif;line-height:1.65}body{margin:0;background:light-dark(#f6f7f4,#141719);color:light-dark(#202d28,#e9efec)}main{max-width:850px;margin:0 auto;padding:64px 24px}header{border-bottom:1px solid #7b8c8355;padding-bottom:28px;margin-bottom:32px}h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1.1;margin:12px 0}h2{font-size:1.35rem;margin-top:34px}p{max-width:70ch}code{font-family:ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:10px;border-bottom:1px solid #7b8c8355;vertical-align:top}.tag{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#32644b,#9ac5a8)}footer{margin-top:48px;border-top:1px solid #7b8c8355;padding-top:16px;font-size:.9rem}
+</style>
+</head>
+<body><main>
+<header><div class="tag">Developer documentation · Integration design</div><h1>iTorah Developer Hub</h1><p>Shared software infrastructure for a family of applications: stable service discovery, secure APIs, and interoperability across development environments.</p></header>
+<section><h2>Architecture</h2><p>The intended public interface is independent of individual servers. Applications identify services by logical identifiers, not by machine addresses. A gateway can route authenticated requests to their respective services, while each service retains its own data ownership and authorization boundaries.</p></section>
+<section><h2>Proposed service contracts</h2><p>These are development conventions, not live public API endpoints. The final hostnames and route prefixes will be published after deployment and verification.</p><table><thead><tr><th>Service identifier</th><th>Responsibility</th></tr></thead><tbody><tr><td><code>api</code></td><td>Versioned application APIs</td></tr><tr><td><code>auth</code></td><td>Identity and OAuth integration</td></tr><tr><td><code>mcp</code></td><td>Authorized Model Context Protocol connectivity</td></tr><tr><td><code>sync</code></td><td>Application synchronization</td></tr><tr><td><code>config</code></td><td>Versioned and authenticated service discovery</td></tr></tbody></table></section>
+<section><h2>Client integration</h2><p>Clients should use HTTPS, validate service identities, and retain a trusted bootstrap configuration. A remote configuration must be authenticated before it can redirect application traffic. Access tokens are scoped to the intended service and must never be forwarded to an untrusted origin.</p><p>When an endpoint changes, compatible old and new routes should run in parallel until clients are migrated. OAuth issuer and callback changes require an explicit migration and may require renewed consent.</p></section>
+<section><h2>Deployment and validation</h2><p>Development and production must be separated. Verify DNS, TLS, authentication, routing, and failure recovery before enabling any new endpoint. Internal administration, development tooling, and databases are not public interfaces.</p><p>Connectivity and service readiness are not yet advertised through this documentation site.</p></section>
+<footer>iTorah · Software development and integration documentation</footer>
+</main></body></html>
